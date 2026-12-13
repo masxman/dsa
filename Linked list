@@ -1,0 +1,148 @@
+# Program 5: Singly Linked List
+
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+class SinglyLinkedList:
+    def __init__(self):
+        self.head = None
+        self.size = 0
+
+    def insert_begin(self, x):
+        node = Node(x)
+        node.next = self.head
+        self.head = node
+        self.size += 1
+
+    def insert_end(self, x):
+        node = Node(x)
+        if self.head is None:              # empty list
+            self.head = node
+        else:
+            cur = self.head
+            while cur.next is not None:
+                cur = cur.next
+            cur.next = node
+        self.size += 1
+
+    def insert_at(self, pos, x):
+        if pos < 1 or pos > self.size + 1:
+            print(f"Error: Invalid position {pos}")
+            return
+        if pos == 1:
+            self.insert_begin(x)
+            return
+        cur = self.head
+        for _ in range(pos - 2):          # move to node at pos - 1
+            cur = cur.next
+        node = Node(x)
+        node.next = cur.next
+        cur.next = node
+        self.size += 1
+
+    def delete_value(self, v):
+        prev = None
+        cur = self.head
+        while cur is not None and cur.data != v:
+            prev = cur
+            cur = cur.next
+        if cur is None:                   # empty list or value absent
+            return False
+        if prev is None:                  # value is at head
+            self.head = cur.next
+        else:
+            prev.next = cur.next
+        self.size -= 1
+        return True
+
+    def delete_at(self, pos):
+        if self.head is None:
+            print("Error: List is empty")
+            return None
+        if pos < 1 or pos > self.size:
+            print(f"Error: Invalid position {pos}")
+            return None
+        if pos == 1:
+            val = self.head.data
+            self.head = self.head.next
+        else:
+            prev = self.head
+            for _ in range(pos - 2):      # move to node at pos - 1
+                prev = prev.next
+            val = prev.next.data
+            prev.next = prev.next.next
+        self.size -= 1
+        return val
+
+    def search(self, v):
+        cur = self.head
+        pos = 1
+        while cur is not None:
+            if cur.data == v:
+                return pos
+            cur = cur.next
+            pos += 1
+        return -1
+
+    def reverse(self):
+        prev = None
+        cur = self.head
+        while cur is not None:
+            nxt = cur.next
+            cur.next = prev
+            prev = cur
+            cur = nxt
+        self.head = prev
+
+    def display(self):
+        cur = self.head
+        while cur is not None:
+            print(cur.data, end=" -> ")
+            cur = cur.next
+        print("None")
+
+
+# --- Main Program (User Input) ---
+if __name__ == "__main__":
+    sll = SinglyLinkedList()
+
+    while True:
+        print("\n1. Insert Begin  2. Insert End  3. Insert At")
+        print("4. Delete Value  5. Delete At   6. Search")
+        print("7. Reverse       8. Display     9. Exit")
+        ch = input("Choice: ")
+
+        if ch == "1":
+            x = int(input("Value: "))
+            sll.insert_begin(x)
+        elif ch == "2":
+            x = int(input("Value: "))
+            sll.insert_end(x)
+        elif ch == "3":
+            pos = int(input("Position: "))
+            x = int(input("Value: "))
+            sll.insert_at(pos, x)
+        elif ch == "4":
+            v = int(input("Value to delete: "))
+            print("Deleted:", sll.delete_value(v))
+        elif ch == "5":
+            pos = int(input("Position to delete: "))
+            val = sll.delete_at(pos)
+            if val is not None:
+                print("Deleted:", val)
+        elif ch == "6":
+            v = int(input("Value to search: "))
+            print("Position:", sll.search(v))
+        elif ch == "7":
+            sll.reverse()
+            print("List reversed")
+        elif ch == "8":
+            sll.display()
+        elif ch == "9":
+            break
+        else:
+            print("Invalid choice")
